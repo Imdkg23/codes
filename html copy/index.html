@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Changing Box</title>
+  <style>
+    .color-box {
+      width: 200px;
+      height: 200px;
+      border: 2px solid black;
+      margin: 20px;
+    }
+
+    #red-button {
+      background-color: red;
+      color: white;
+    }
+
+    #green-button {
+      background-color: green;
+      color: white;
+    }
+
+    #blue-button {
+      background-color: blue;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="color-box"></div>
+
+  <button id="red-button">Red</button>
+  <button id="green-button">Green</button>
+  <button id="blue-button">Blue</button>
+
+  <script>
+    const box = document.getElementsByClassName("color-box")[0];
+    <!-- const box = document.querySelector(".color-box"); -->
+
+    document.querySelector("#red-button").addEventListener("click", () => {
+      box.style.backgroundColor = "red";
+    });
+
+    document.getElementById("green-button").addEventListener("click", () => {
+      box.style.backgroundColor = "green";
+    });
+
+    document.getElementById("blue-button").addEventListener("click", () => {
+      box.style.backgroundColor = "blue";
+    });
+  </script>
+</body>
+</html>

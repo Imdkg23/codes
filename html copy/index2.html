@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Showcase</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+
+    .image-display {
+      margin-bottom: 20px;
+    }
+
+    .selected-image {
+      width: 500px;
+      height: 350px;
+      border: 2px solid #333;
+      object-fit: cover;
+    }
+
+    .thumbnail {
+      width: 100px;
+      height: 70px;
+      margin: 5px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border 0.3s;
+    }
+
+    .thumbnail:hover {
+      border: 2px solid blue;
+    }
+  </style>
+</head>
+<body>
+  <h1>Image Showcase</h1>
+
+  <!-- Large Image Display -->
+  <div class="image-display">
+    <img src="https://picsum.photos/id/1015/500/350" alt="Selected" class="selected-image">
+  </div>
+
+  <!-- Thumbnails -->
+  <div class="gallery">
+    <img src="https://picsum.photos/id/1015/100/70" class="thumbnail" alt="Thumb 1">
+    <img src="https://picsum.photos/id/1025/100/70" class="thumbnail" alt="Thumb 2">
+    <img src="https://picsum.photos/id/1035/100/70" class="thumbnail" alt="Thumb 3">
+    <img src="https://picsum.photos/id/1045/100/70" class="thumbnail" alt="Thumb 4">
+  </div>
+
+  <script>
+    const thumbnails = document.querySelectorAll(".thumbnail");
+    const selectedImage = document.querySelector(".selected-image");
+
+    thumbnails.forEach(thumb => {
+      thumb.addEventListener("click", () => {
+        // Replace large image src with clicked thumbnail’s larger version
+        selectedImage.src = thumb.src.replace("/100/70", "/500/350");
+      });
+    });
+  </script>
+</body>
+</html>
